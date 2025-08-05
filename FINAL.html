@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 保留：響應式設計必要的 meta 標籤 -->
+
+    <title>迷霧之森的人格測驗</title>
+    <link rel="icon" href="./LinkIcon.png" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Noto+Sans&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel&family=Cormorant+Garamond&display=swap"
+        rel="stylesheet">
+    <!-- 保留：Google 字體 -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- 保留：Bootstrap CDN -->
+
+
+    <link rel="stylesheet" href="startpage.css">
+    <link rel="stylesheet" href="quizpage.css">
+    <link rel="stylesheet" href="resultpage.css">
+
+    <!-- <link rel="stylesheet" href="data.js"> -->
+    <!-- <link rel="stylesheet" href="showquiz.js"> -->
+
+
+</head>
+
+<body>
+
+
+    <audio id="bgm" src="./hiding-place-in-the-forest-Pixabay.mp3" loop muted></audio>
+    <div id="audioBox">
+        <img id="audioIcon" src="./mute.png" alt="靜音圖示">
+    </div>
+
+
+
+    <div id="bottom">
+        <img id="forestImg" src="./森林.jpg">
+    </div>
+    <div id="startpage" style="display:none">
+        <video autoplay loop muted id="covervideo">
+            <source src="./森林影片.mp4" type="video/mp4">
+        </video>
+        <h1>迷霧之森</h1>
+        <p>這片森林藏著你真正的模樣，<br>在每一道選擇之後，逐漸浮現的，將是屬於你的MBTI守護靈獸。</p>
+        <button id="startBtn">故事開始 ></button>
+    </div>
+
+
+    <div id="quizpage" style="display:none">
+        <div id="quizcontainer">
+            <div id="progress-container">
+                <div id="progress-bar"></div>
+            </div>
+            <div id="normalquiz">
+                <div id="quizbottom">
+                    <div id="quizleft">
+                        <div id="title"></div>
+                        <div id="pictureBox">
+                            <div id="picture"></div>
+                        </div>
+                        <span id="timer">10</span>
+                    </div>
+                    <div id="quizright">
+                        <div id="description"></div>
+                        <div id="options"></div>
+                    </div>
+                </div>
+            </div>
+            <!-- <div id="dragquiz">
+            <div id="drag-items"></div>
+            <div id="drop-zones"></div>
+            <button id="doneBtn" class="btn mt-3" style="display:none">完成排序</button></div> -->
+        </div>
+
+
+    </div>
+
+    <div id="timerquiz" style="display:none">
+        <div id="timeout-overlay">
+            <div id="timeout-message">
+                <p>你愣住了，沒有選擇，卻也做出了一種回應<br>——那是你直面未知的方式。</p>
+                <button id="confirmBtn" class="btn btn-dark mt-3">確定</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="loading" style="display:none">
+        <div id="loading-message">遊戲結果計算中…</div>
+        <div class="spinner-border text-light" role="status"></div>
+    </div>
+
+    <div id="resultpage" style="display:none">
+        <div id="resultcontainer">
+            <div id="resulttop">
+                <div id="resultleft">
+                    <div id="photo">
+                        <img id="result-image" src="./動物/神秘影貓.jpg" alt="結果圖" />
+                        <h2 id="whichanimal">守護靈獸</h2>
+                        <h1 id="result-animal">藝術貓</h1>
+                    </div>
+                </div>
+                <div id="resultright">
+                    <div id="resultright1">
+                        <h2 id="whichmbti">你的MBTI是：</h2>
+                    </div>
+                    <div id="resultright2">
+                        <h1 id="result-mbti">MBTI</h1>
+                        <h1 id="result-er">主人公</h1>
+                    </div>
+                    <div id="bgA">
+                        <div id="bgAleft">
+                            <h3>人格<br>分析</h3>
+                        </div>
+                        <div id="bgAright">
+                            <p id="result-text">自由、感性又低調，喜歡用行動表達情感，隨性且具有藝術氣息。</p>
+                        </div>
+                    </div>
+                    <div id="bgB">
+                        <div id="bgBleft">
+                            <h3>適合<br>職業</h3>
+                        </div>
+                        <div id="bgBright">
+                            <p id="result-job">企業家</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="resultbottom">
+                <img class="btn" id="shareBtn" src="./send.png" data-bs-toggle="modal" data-bs-target="#myModal">
+                <!-- <button id="shareBtn" data-bs-toggle="modal" data-bs-target="#myModal">分享我的測驗結果</button> -->
+                <button id="againBtn">再玩一次</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="myModal">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+                <!-- Modal Header -->
+                <div id="model-header">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <!-- Modal footer -->
+                <div id="model-body">
+                    <div id="modal-text">
+                        <h1>迷霧之森</h1>
+                        <p>找尋屬於你的MBTI守護靈獸。 </p>
+                    </div>
+                    <div id="model-footer">
+                        <div id="medias">
+                            <div class="media btn" id="FB"><a href="https://www.facebook.com/?locale=zh_TW"
+                                    target="_blank">
+                                    <img src="./平台/facebook.png">
+                                    <label>FaceBook</label></a>
+                            </div>
+                            <div class="media btn" id="IG"><a href="https://www.instagram.com/" target="_blank">
+                                    <img src="./平台/instagram.png">
+                                    <label>Instergram</label></a>
+                            </div>
+                            <div class="media btn" id="X"><a href="https://x.com/" target="_blank">
+                                    <img src="./平台/twitter.png">
+                                    <label>X</label></a>
+                            </div>
+                            <div class="media btn" id="threads"><a href="https://www.threads.com/?hl=zh-tw"
+                                    target="_blank">
+                                    <img src="./平台/threads.png">
+                                    <label>threads</label></a>
+                            </div>
+                            <div class="media btn" id="twitch"><a href="https://www.twitch.tv/" target="_blank">
+                                    <img src="./平台/twitch.png">
+                                    <label>twitch</label></a>
+                            </div>
+                            <div class="media btn" id="line"><a
+                                    href="https://access.line.me/oauth2/v2.1/login?returnUri=%2Foauth2%2Fv2.1%2Fauthorize%2Fconsent%3Fresponse_type%3Dcode%26client_id%3D1446101138%26state%3D4113f7662ec3973a35bb41bedd9e69%26redirect_uri%3Dhttps%253A%252F%252Fsocial-plugins.line.me%252Flineit%252FloginCallback%253FreturnUrl%253Dhttps%25253A%25252F%25252Fsocial-plugins.line.me%25252Flineit%25252Fshare%25253Furl%25253Dhttps%25253A%25252F%25252Fooopenlab.cc%25252F%252526text%25253Dhttps%2525253A%2525252F%2525252Fooopenlab.cc%2525252Fquiz%2525252Fmmlychtcyn%2525253Foid%2525253D1QSfTz-L%252526from%25253Dline_scheme%26scope%3Dopenid%2520profile%2520friends%2520groups%2520timeline.post%2520message.write&loginChannelId=1446101138&loginState=7YAiAaxe4JSdwOlxh5rYrO#/"
+                                    target="_blank">
+                                    <img src="./平台/line.png">
+                                    <label>Instergram</label></a>
+                            </div>
+                            <div class="media btn" id="discord"><a href="https://discord.com/" target="_blank">
+                                    <img src="./平台/discord.png">
+                                    <label>discord</label></a>
+                            </div>
+                            <div class="media btn" id="linkedin"><a href="https://www.linkedin.com/" target="_blank">
+                                    <img src="./平台/linkedin.png">
+                                    <label>linkedin</label></a>
+                            </div>
+                            <div class="media btn" id="reddit"><a href="https://www.reddit.com/" target="_blank">
+                                    <img src="./平台/reddit.png">
+                                    <label>reddiit</label></a>
+                            </div>
+                            <div class="media btn" id="telegram"><a href="https://web.telegram.org/" target="_blank">
+                                    <img src="./平台/telegram.png">
+                                    <label>telegram</label></a>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+
+
+
+
+
+    <script>
+
+        // document.getElementById("options").classList.add("show");
+        // opacity目前無效
+
+        let quizcontainer = document.getElementById("quizcontainer")
+        // body 是 <body> 標籤，不是 id="body" 的元素，故沒有getElementById
+
+        let bgm = document.getElementById("bgm")
+        let audioBox = document.getElementById("audioBox")
+        let audioIcon = document.getElementById("audioIcon")
+
+        let startpage = document.getElementById("startpage")
+        let quizpage = document.getElementById("quizpage")
+        let resultpage = document.getElementById("resultpage")
+
+        let startBtn = document.getElementById("startBtn")
+        let againBtn = document.getElementById("againBtn")
+
+
+        let loading = document.getElementById("loading")
+
+
+        let normalquiz = document.getElementById("normalquiz")
+        // let maskquiz = document.getElementById("maskquiz")
+
+        let currentquestion = 0;
+        let mbtiscores = { E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 };
+        let progress = 0;
+
+
+
+
+        function startgame() {
+
+            const bgm = document.getElementById("bgm");
+            const audioBox = document.getElementById("audioBox");
+            const audioIcon = document.getElementById("audioIcon");
+
+            // 一開始設為靜音狀態
+            bgm.muted = true;
+            audioIcon.src = "./mute.png";
+
+            let isMuted = true; // 初始狀態
+
+            console.log("初始音效狀態：", isMuted ? "已靜音" : "有聲音");
+
+            audioBox.addEventListener("click", () => {
+                if (bgm.paused) bgm.play(); // 如果還沒播放，就開始播放
+
+                isMuted = !isMuted;
+                bgm.muted = isMuted;
+                // 把布林變數 isMuted 的值「切換」，原本是true就變成false，原本是false，就變成true
+                audioIcon.src = isMuted ? "./mute.png" : "./volume.png";
+
+                console.log("切換靜音狀態：", isMuted ? "已靜音" : "目前為開啟音效");
+            });
+
+
+
+
+            // 下面重設數值，跟上方的"let score = 0"全域變數不同意思
+            currentquestion = 0;
+            mbtiscores = { E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 };
+            progress = 0;
+            // let timerInterval = null;
+            // 宣告一個變數 timerInterval，並一開始給它一個「空值」（null），表示「目前還沒有設定任何計時器」。
+
+
+            resultpage.style.display = "none";
+            startpage.style.display = "block";
+            startBtn.onclick = function () {
+                showquiz();
+            }
+        };
+
+        function updateProgress() {
+            const quizdataLength = quizdata.length
+            const progressPercent = ((currentquestion + 1) / quizdataLength) * 100;
+            document.getElementById("progress-bar").style.width = progressPercent + "%";
+
+        }
+
+
+
+
+        function endgame() {
+            quizcontainer.style.display = "none";
+            quizpage.style.display = "none";
+            timerquiz.style.display = "none"
+            loading.style.display = "flex"
+            setTimeout(() => {
+                loading.style.display = "none";
+                quizcontainer.style.display = "flex";
+                resultpage.style.display = "block";
+                showresult();
+            }, 3000);
+        }
+
+        function showresult() {
+            resultpage.style.display = "block";
+            let EorI = mbtiscores.E >= mbtiscores.I ? 'E' : 'I';
+            let SorN = mbtiscores.S >= mbtiscores.N ? 'S' : 'N';
+            let TorF = mbtiscores.T >= mbtiscores.F ? 'T' : 'F';
+            let JorP = mbtiscores.J >= mbtiscores.P ? 'J' : 'P';
+            let mbti = EorI + SorN + TorF + JorP;
+
+            document.getElementById("result-mbti").textContent = mbti
+            document.getElementById("result-er").textContent = resultdata[mbti].er
+            document.getElementById("result-animal").textContent = resultdata[mbti].animal
+            document.getElementById("result-text").textContent = resultdata[mbti].text
+            document.getElementById("result-job").textContent = resultdata[mbti].job
+            document.getElementById("result-image").src = resultdata[mbti].image
+
+
+            let type = mbti; // e.g., "INTJ"
+            let style = resultStyles[type];
+
+            document.getElementById("result-mbti").style.color = style.main;
+            document.getElementById("result-er").style.color = style.main;
+            document.getElementById("result-animal").style.color = style.main;
+
+            document.getElementById("bgA").style.backgroundColor = style.bgA;
+            document.getElementById("bgA").style.borderColor = style.bgA_border;
+            document.getElementById("bgAleft").style.backgroundColor = style.bgA_border;
+            document.getElementById("bgB").style.backgroundColor = style.bgB;
+            document.getElementById("bgB").style.borderColor = style.bgB_border;
+            document.getElementById("bgBleft").style.backgroundColor = style.bgB_border;
+
+            againBtn.onclick = function () {
+                startgame();
+
+            }
+        }
+
+
+
+        //             // 打字特效，有點複雜，有空再搞
+        //     function typedescription(text, callback) {
+        //             // callback，打完字後自動執行
+        //             const description = document.getElementById("description");
+        //     description.textContent = "";
+        //     // 清空舊內容
+        //     let index = 0;
+        //     const typing = setInterval(() => {
+        //         if (idex < text.length) {
+        //             // setInterval，每隔一段時間執行裡面的動作(打字)。
+        //             description.textContent += text.charAt(index);
+        //             // 從 text 中取出第 index 個字元，用 charAt(index)
+        //             // 然後加到description裡面
+        //             index++;
+
+        //         } else {
+        //             clearInterval(typing);
+        //             // 停止 setInterval 的循環，停止打字
+        //             if (callback) callback();
+        //             // 執行後續動作
+        //         }
+        //     } 30);
+        // }
+
+
+
+        function showquiz() {
+
+            const q = quizdata[currentquestion];
+            let countdownValue = q.timelimit
+            // // 把題目時間複製進來
+
+            let timerquiz = document.getElementById("timerquiz")
+            let timer = document.getElementById("timer")
+            let timeoutoverlay = document.getElementById("timeout-overlay")
+            let timeoutMsg = document.getElementById("timeout-message")
+
+
+            startpage.style.display = "none";
+            quizpage.style.display = "block";
+            updateProgress();
+
+            document.getElementById("title").textContent = q.title;
+            document.getElementById("description").textContent = q.description;
+
+            let picture = document.getElementById("picture");
+            let pictureBox = document.getElementById("pictureBox");
+
+
+            if (q.timelimit) {
+                picture.style.display = "none";
+                pictureBox.style.display = "none";
+                timer.style.display = "block";
+                timer.style.color = "black"
+
+                timerquiz.style.display = "flex";
+                timeoutoverlay.style.display = "none";
+                timeoutMsg.style.display = "none";
+                timer.textContent = countdownValue;
+
+                // 難，要把在div的#timer(10)秒連接到quizdata的timelimit
+                let countdown = setInterval(() => {
+                    // setInterval，每隔一段時間執行一次裡面的程式
+
+                    console.log("倒數開始，現在是：", countdownValue);
+                    countdownValue--;
+                    timer.textContent = countdownValue;
+                    if (countdownValue <= 3) {
+                        timer.style.color = "red";
+                        timer.style.fontSize = "100px"
+                    }
+
+                    if (countdownValue <= 0) {
+                        clearInterval(countdown);
+                        // clearInterval停止功能，能停止設定setInterval的那個變數
+
+                        // 這裡會選擇第一個選項
+                        const firstOption = q.options[0];
+                        Object.entries(firstOption.score).forEach(([type, value]) => {
+                            mbtiscores[type] += value;
+                        });
+
+                        timeoutoverlay.style.display = "flex"
+                        timeoutMsg.style.display = "block"
+                    }
+                }, 1000);  // 每秒執行一次
+                document.getElementById("confirmBtn").onclick = () => {
+                    clearInterval(countdown);
+                    timerquiz.style.display = "none";
+                    timeoutoverlay.style.display = "none";
+                    nextquiz();
+                };
+            } else if (q.picture) {
+                timer.style.display = "none";
+                const img = document.createElement("img");
+                img.src = q.picture;
+                picture.innerHTML = ""; // 清空
+                picture.appendChild(img);
+                picture.style.display = "block";
+                pictureBox.style.display = "block";
+                timerquiz.style.display = "none";
+            } else {
+                picture.style.display = "none";
+                pictureBox.style.display = "none";
+                timer.style.display = "none";
+                timerquiz.style.display = "none";
+            }
+
+            // 清空舊選項
+            const optionContain = document.getElementById("options");
+            optionContain.innerHTML = "";
+
+            // 產生選項按紐，可隨選項數改變選項的按鈕數
+            q.options.forEach((option, index) => {
+                // 用index是因為要讓選項有淡入動畫
+                const btn = document.createElement("button");
+                // document.createElement("button") 等於在HTML生出<button></button>，以此類推div之類的
+
+                btn.textContent = option.text;
+                btn.classList.add("option-btn");// 可自訂 class 樣式
+                // btn.classList.add("option-btn") 等於在HTML生出<button class="option-btn"></button>
+
+                btn.style.animation = "fadeIn 0.5s ease forwards"
+                btn.style.animationDelay = `${index * 0.2}s`;
+                // 設定動畫延遲，依序出現
+
+
+                btn.onclick = function () {
+
+                    // 錯誤初始寫法，不適用於一個選項有不同類型加分的分數計算
+                    // mbtiscores[option.type] += option.score;
+
+                    // 注意這邊跟上面的"option.text;"用option不用options，因為forEach(option => {...}) 中定義了每一個 option
+                    // "option.type"指的是單一MBTI類型例如："E"，
+                    // "option.score"指的是「物件」，例如：{E: 2,N: 1}
+                    // 這行意思變成「把一個物件加到一個數字上」
+                    // mbtiscores["E"] += { E: 2, N: 1 };
+                    // "2" + "[object Object]"  // 或 NaN，會錯誤
+                    // 正確做法是應該是要把 option.score 裡的每個屬性（E, N, T...）一個一個加進 mbtiscores 中對應的位置。
+
+
+                    // 更改為這個
+                    // 簡單來理解就是先把物件轉成陣列，拆分成類型跟分數
+                    // 目前勉強能理解但自己打出來很難
+                    Object.entries(option.score).forEach(([type, value]) => {
+                        mbtiscores[type] += value;
+                    });
+                    // Object.entries() 會把物件轉成一個陣列，像這樣：{ E: 2, N: 1 } → [['E', 2], ['N', 1]]
+                    // .forEach(...)➜ 對上面那個陣列的每一組 [key, value] 跑一次處理，(這裡意思是把option.score的type跟value分開處理)
+                    // ([type, value]) => { ... }➜ 這是「解構賦值」語法，把每個小陣列 [E, 2] 拆成：type = 'E', value = 2
+                    // mbtiscores[type] += value;➜ 相當於：mbtiscores['E'] += 2
+
+
+                    // 也可改為這個，較為傳統的寫法
+                    // for (let type in option.score) {
+                    //     mbtiscores[type] += option.score[type];
+                    // }
+                    // for (let type in option.score)，意思是type每次會是option.score裡的一個鍵，例如 'E'、'N' 等
+                    // mbtiscores[type] += option.score[type];相當於
+                    // mbtiscores["E"] += option.score["E"];   跟   mbtiscores["N"] += option.score["N"];
+                    nextquiz();
+                };
+                optionContain.appendChild(btn);
+            });
+            // 把剛剛用 document.createElement("button") 創造出來的選項按鈕 btn，加到 optionsContainer 這個容器裡，讓它出現在頁面上。
+
+            // q.options.forEach(option =>
+            // foreach把quizdata中的options(好幾個選項)分成各個單一選項
+            // btn.textContent = option.text;，意思為btn的文字會等於各單一選項中的文字
+            // 若用btn.textContent = options.text就會是不同選項的文字
+        }
+
+
+        function nextquiz() {
+            currentquestion++;
+            if (currentquestion < quizdata.length) {
+                showquiz();
+            } else {
+                endgame();
+            }
+        }
+
+        function showNormalQuestion(q) {
+            const optionsContainer = document.getElementById("options");
+            optionsContainer.innerHTML = "";
+
+            document.getElementById("quizcontainer").style.display = "block";
+
+            q.options.forEach(option => {
+                const btn = document.createElement("button");
+                btn.textContent = option.text;
+                btn.onclick = () => {
+                    scores[option.type] += 1;
+                    nextQuestion();
+                };
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        startgame();
+
+
+
+
+        let quizdata = [
+            {
+                quiztype: "choice",
+                title: "第 1 題：森林的分岔口",
+                description: "你沿著小路前進，來到一處分岔路，一邊傳來歡笑與交談聲，一邊則是寧靜祥和、只有風聲鳥語。你會選擇走向：",
+                picture: "./題目圖片/岔路.jpg",
+                options: [
+                    { text: "熱鬧的小徑，那裡有陌生人圍著篝火分享故事。", score: { E: 1 } },
+                    { text: "寧靜的小徑，那裡只有你被森林的呼吸聲圍繞。", score: { I: 1 } }
+                ]
+            },
+            {
+                quiztype: "choice",
+                title: "第 2 題：石碑上的謎語",
+                description: "你在路邊發現一塊特別的石碑，上面刻著神秘的符文，看起來像一個謎語。你會：",
+                picture: "./題目圖片/石碑.jpg",
+                options: [
+                    { text: "仔細觀察謎語的每一個字眼與符號，按部就班地找出答案。 ", score: { S: 1 } },
+                    { text: "從謎語中推測隱喻與象徵，思考它可能暗示的未來方向。 ", score: { N: 1 } }
+                ]
+            },
+            {
+                quiztype: "choice",
+                title: "第 3 題：陌生人的請求",
+                description: "你遇到一位受傷的旅人，他希望你能幫他把信送去山另一頭。你已經有自己的任務，如果幫他，會耽誤行程。 你會： ",
+                picture: "./題目圖片/旅人.jpg",
+                options: [
+                    { text: "理性分析後決定不幫，畢竟你有更重要的任務要處理。", score: { T: 1 } },
+                    { text: "接下信件，即使行程會被耽誤，內心不忍心拒絕他。 ", score: { F: 1 } }
+                ]
+            },
+            {
+                quiztype: "choice",
+                title: "第 4 題：前方的計畫與混沌",
+                description: "你發現地圖分為兩條道路，一條明確標示行程與時間點，另一條卻充滿未知與突發事件。 你會： ",
+                picture: "./題目圖片/地圖.jpg",
+                options: [
+                    { text: "選擇規劃完善、路線清晰明確的那一條路。 ", score: { J: 1 } },
+                    { text: "選擇充滿驚喜與自由的那條路，想看看會遇到什麼。", score: { P: 1 } }
+                ]
+            },
+            {
+                quiztype: "choice",
+                title: "第 5 題：森林晚宴邀請",
+                description: "你收到一封信，被邀請參加一場神秘的森林晚宴。你知道那裡會有來自各地的旅人、陌生人與各種未知的食物與故事。",
+                picture: "./題目圖片/晚宴.jpg",
+                options: [
+                    {
+                        text: "興奮地答應，期待能結交新朋友與探索未知。",
+                        score: { E: 1, N: 0.5, P: 0.5 }
+                    },
+                    {
+                        text: "小心翼翼地決定先觀察情況，也許會去，但要做好萬全準備。",
+                        score: { I: 0.5, S: 0.5, J: 1 }
+                    },
+                    {
+                        text: "感到抗拒，寧願留在熟悉的營地處理自己的事。",
+                        score: { I: 1, J: 0.5 }
+                    },
+                    {
+                        text: "決定去，但會帶上幾樣自製物品讓氣氛更和諧。",
+                        score: { F: 1, E: 0.5 }
+                    }
+                ]
+            },
+            {
+                quiztype: "choice",
+                title: "第 6 題：失落的古書",
+                description: "你在樹洞中發現一本封塵的古書，封面用語言你不認識。裡面可能記載著森林的秘密。",
+                picture: "./題目圖片/古書.jpg",
+                options: [
+                    {
+                        text: "馬上研究書裡的秘密，推敲內在邏輯。",
+                        score: { T: 1, N: 1 }
+                    },
+                    {
+                        text: "覺得這書一定藏著重要預言，深感共鳴。",
+                        score: { N: 1, F: 0.5 }
+                    },
+                    {
+                        text: "好奇但保持距離，先收好等待專家來解讀。",
+                        score: { S: 1, J: 0.5 }
+                    },
+                    {
+                        text: "書太古怪了，放回原處比較安全。",
+                        score: { S: 0.5, P: 1 }
+                    }
+                ]
+            },
+            {
+                quiztype: "choice",
+                title: "第 7 題：迷霧中的選擇",
+                description: "你走進森林深處，突然起霧，只能看到幾步之遙。前方有三條小徑，無法回頭。",
+                picture: "./題目圖片/霧.jpg",
+                options: [
+                    {
+                        text: "選擇最筆直的一條，直覺告訴你那就是出口。",
+                        score: { N: 0.5, P: 1 }
+                    },
+                    {
+                        text: "選擇有足跡的那條，代表有人成功走過。",
+                        score: { S: 1, J: 0.5 }
+                    },
+                    {
+                        text: "停下來畫地圖，等霧散再走。",
+                        score: { T: 1, I: 0.5 }
+                    },
+                    {
+                        text: "選有奇花異草的那條，也許能發現新東西。",
+                        score: { E: 0.5, N: 1, F: 0.5 }
+                    }
+                ]
+            },
+            {
+                quiztype: "choice",
+                title: "第 8 題：神祕試煉的規則",
+                description: "你來到一座古老遺跡，入口寫著『遵守規則者將得力量，違反規則者將見真實』。",
+                picture: "./題目圖片/遺跡.jpg",
+                options: [
+                    {
+                        text: "規則存在是有理由的，照做最安全。",
+                        score: { J: 1, S: 0.5 }
+                    },
+                    {
+                        text: "真實？我想看看那是什麼，選擇違規進去。",
+                        score: { P: 1, N: 0.5 }
+                    },
+                    {
+                        text: "先試著從規則中找出邏輯，再判斷怎麼行動。",
+                        score: { T: 1, I: 0.5 }
+                    },
+                    {
+                        text: "感覺要尊重這裡的存在，照著規則走比較好。",
+                        score: { F: 0.5, J: 1 }
+                    }
+                ]
+            },
+            {
+                quiztype: "choice",
+                title: "第 9 題：鏡湖的邀請",
+                description: "你走到森林中央，發現一片靜謐的鏡湖，湖面倒映著夜空。一位戴著銀色面具的旅人邀請你留下來，看見「真正的自己」。",
+                picture: "./題目圖片/湖.jpg",
+                options: [
+                    {
+                        text: "接受邀請，內心好奇這場體驗會帶來什麼轉變。",
+                        score: { N: 1, I: 0.5, F: 0.5 }
+                    },
+                    {
+                        text: "禮貌地婉拒，內心不太喜歡這種神秘的儀式。",
+                        score: { S: 1, T: 0.5 }
+                    },
+                    {
+                        text: "反問他這句話的意義是什麼？",
+                        score: { T: 1, N: 0.5 }
+                    },
+                    {
+                        text: "選擇觀察這位旅人的言行再做決定。",
+                        score: { J: 1, I: 0.5 }
+                    },
+                    {
+                        text: "接受，並主動想邀請其他人一起參加這場儀式。",
+                        score: { E: 1, F: 0.5 }
+                    }
+                ]
+            },
+            {
+                quiztype: "choice",
+                title: "第 10 題：突然出現的光",
+                description: "森林突然出現一道光，請在10秒內選擇你第一個想到的行動： ",
+                timelimit: 10,
+                options: [
+                    { text: " 躲避", score: { I: 1, P: 1, F: 1 } },
+                    { text: "觀察", score: { N: 1, T: 1, J: 1 } },
+                    { text: "攻擊", score: { E: 1, T: 1, J: 1 } },
+                    { text: "呼救", score: { F: 1, E: 1, P: 1 } },
+                    // { text: "愣住", score: { I: 1.5, P: 1.5, F: 1.5 } },
+                ],
+            }
+        ]
+
+        // {
+        //     quiztype: "drag",
+        //     title: "第 5 題：你背包裡的重要之物",
+        //     description: " 你打開背包，發現裡面有五樣物品。請按照你最重視的順序拖曳排列它們（最重要的從左邊排起）。",
+        //     picture: "./題目圖片/背包.jpg",
+        //     dragitems: [
+        //         { id: "compass", label: "指南針" },
+        //         { id: "album", label: "畫冊" },
+        //         { id: "diary", label: "日記" },
+        //         { id: "mirror", label: "鏡子" },
+        //         { id: "knife", label: "刀子" }
+        //     ],
+        //     scoreMap: {
+        //         compass: { J: 1 },
+        //         album: { N: 1 },
+        //         diary: { I: 1 },
+        //         mirror: { F: 1 },
+        //         knife: { S: 0.5, T: 0.5 }
+        //     }
+        // },
+        // {
+        //     quiztype: "image",
+        //     title: "第 6 題：面具的選擇",
+        //     description: "你走進一間空無一人的劇場，在中央有幾張散落的面具，彷彿等著你選擇。請挑選出最像「你會戴上的那一張」",
+        //     options: [
+        //         { img: "images/mask_a.png", text: "剛硬銳利紅面具", score: { T: 1.5, J: 1.5 } },
+        //         { img: "images/mask_b.png", text: "悲喜交織雙面具", score: { F: 1.5, N: 1.5 } },
+        //         { img: "images/mask_c.png", text: "裂痕斑駁的舊面具", score: { N: 1.5, P: 1.5 } },
+        //         { img: "images/mask_d.png", text: "素白無表情面具", score: { I: 1.5, T: 1.5 } },
+        //         { img: "images/mask_e.png", text: "華麗裝飾面具", score: { E: 1.5, F: 1.5 } }
+        //     ],
+        // },
+
+
+
+
+        let resultdata = {
+            "INTJ": {
+                er: "策略家",
+                animal: "睿智貓頭鷹",
+                text: "冷靜觀察，擅長規劃，總在黑夜中看見別人忽略的可能性。",
+                job: "策略顧問、科學家、工程師",
+                image: "./動物/貓頭鷹.jpg"
+            },
+            "INTP": {
+                er: "分析家",
+                animal: "探索蛇蛇",
+                text: "腦中同時處理多線思考，喜歡探索知識深海，靈活、神秘又難以預測。",
+                job: "軟體工程師、大數據分析師、投資策略師",
+                image: "./動物/蛇.jpg"
+            },
+            "ENTJ": {
+                er: "指揮官",
+                animal: "領袖老虎",
+                text: "自信、果斷且目標明確，一旦鎖定獵物便全力以赴。",
+                job: "企業高管、政治家、項目經理",
+
+                image: "./動物/老虎.jpg"
+            },
+            "ENTP": {
+                er: "辯論家",
+                animal: "創新海豚",
+                text: "創意十足、反應快、靈感多，善於打破框架並用幽默看待挑戰。",
+                job: "創業者、律師、營銷專家",
+                image: "./動物/海豚.jpg"
+            },
+            "INFJ": {
+                er: "提倡者",
+                animal: "靈魂狼",
+                text: "洞察深刻、具有遠見，內在豐富、神秘，常是團體中的安靜指引者。",
+                job: "心理學家、社會工作者、作家",
+                image: "./動物/狼.jpg"
+            },
+            "INFP": {
+                er: "調停者",
+                animal: "溫柔鹿",
+                text: "理想主義者，溫柔、感性、重視意義與價值，是森林中的療癒者與夢想守護者。",
+                job: "藝術家、心理諮詢師、教師",
+                image: "./動物/鹿.jpg"
+            },
+            "ENFJ": {
+                er: "主人公",
+                animal: "領航天鵝",
+                text: "溫暖又有組織力，總能鼓舞他人並引導團體走向和諧與理想。",
+                job: "公關專員、教育家、社區組織者",
+                image: "./動物/天鵝.jpg"
+            },
+            "ENFP": {
+                er: "啟發者",
+                animal: "自由狐狸",
+                text: "自由奔放、熱情好奇，擅長交際又充滿創造力，擁有冒險精神與無限可能。",
+                job: "市場專員、活動策劃師、演講者",
+                image: "./動物/狐狸.jpg"
+            },
+            "ISTJ": {
+                er: "物流師",
+                animal: "穩重大象",
+                text: "責任感強、記憶力好，忠誠且守紀律，腳步穩重地守護傳統與秩序。",
+                job: "會計師、行政助理、法律專員",
+                image: "./動物/大象.jpg"
+            },
+            "ISFJ": {
+                er: "守衛者",
+                animal: "守護龜",
+                text: "溫和內斂、關懷他人，是慢而穩的守護者，用溫柔保護世界。",
+                job: "護士、社區工作者、圖書館員",
+                image: "./動物/烏龜.jpg"
+            },
+            "ESTJ": {
+                er: "總經理",
+                animal: "領導公牛",
+                text: "務實、果斷、執行力強，習慣主導情勢與維持規範，團隊中堅實的支柱。",
+                job: "企業家、項目經理、高層管理者",
+                image: "./動物/公牛.jpg"
+            },
+            "ESFJ": {
+                er: "執行官",
+                animal: "社交貴賓犬",
+                text: "有組織力、重視關係，是優雅的協調者與團體的凝聚核心。",
+                job: "人力資源專員、教育行政人員、社會服務人員",
+                image: "./動物/貴賓犬.jpg"
+            },
+            "ISTP": {
+                er: "鑑賞家",
+                animal: "靈巧獵豹",
+                text: "安靜但反應迅速，擅長實作與解決危機，獨行俠型的高效率行動者。",
+                job: "工程師、機械師、維修技師",
+                image: "./動物/獵豹.jpg"
+            },
+            "ISFP": {
+                er: "探險家",
+                animal: "藝術貓",
+                text: "自由、感性又低調，喜歡用行動表達情感，隨性且具有藝術氣息。",
+                job: "藝術家、攝影師、花藝師",
+                image: "./動物/藝術貓.jpg"
+            },
+            "ESTP": {
+                er: "企業家",
+                animal: "冒險鱷魚",
+                text: "膽識過人，當機立斷，享受刺激、渴望實戰，是危機中的求生高手。",
+                job: "銷售員、運動教練、活動統籌師",
+                image: "./動物/鱷魚.jpg"
+            },
+            "ESFP": {
+                er: "表演者",
+                animal: "表演鸚鵡",
+                text: "活潑愛玩、渴望舞台，總能為身邊的人帶來歡樂與光彩。",
+                job: "演員、主持人、旅遊業工作者",
+                image: "./動物/鸚鵡.jpg"
+            }
+        };
+
+
+        let resultStyles = {
+            "INTJ": { main: "#bc6c25", bgA: "#faedcd", bgA_border: "#d4a373", bgB: "#e9edc9", bgB_border: "#ccd5ae" }, // 貓頭鷹
+            "INTP": { main: "#3c096c", bgA: "#cdb4db", bgA_border: "#b892c7", bgB: "#ffc8dd", bgB_border: "#f5a5c4" }, // 蛇
+            "ENTJ": { main: "#7f0000", bgA: "#f4acb7", bgA_border: "#e98b9a", bgB: "#ffcad4", bgB_border: "#f4a9b4" }, // 老虎
+            "ENTP": { main: "#006d77", bgA: "#bee9e8", bgA_border: "#5eb1a7", bgB: "#edf6f9", bgB_border: "#559fe4" }, // 海豚
+            "INFJ": { main: "#14213d", bgA: "#d6eadf", bgA_border: "#84c4c6", bgB: "#f1faee", bgB_border: "#aed9e0" }, // 狼
+            "INFP": { main: "#6a994e", bgA: "#d8f3dc", bgA_border: "#b5e48c", bgB: "#b7e4c7", bgB_border: "#96d8ac" }, // 鹿
+            "ENFJ": { main: "#355070", bgA: "#bde0fe", bgA_border: "#a0cdfa", bgB: "#e3f2fd", bgB_border: "#90caf9" }, // 天鵝
+            "ENFP": { main: "#ff6d00", bgA: "#ffd6a5", bgA_border: "#ffbb75", bgB: "#fbf8cc", bgB_border: "#fcbf49" }, // 狐狸
+            "ISTJ": { main: "#5e503f", bgA: "#e0afa0", bgA_border: "#cd9380", bgB: "#f4f1de", bgB_border: "#c9b79c" }, // 大象
+            "ISFJ": { main: "#386641", bgA: "#dfe8dc", bgA_border: "#c8d6c4", bgB: "#a3b18a", bgB_border: "#8da676" }, // 烏龜
+            "ESTJ": { main: "#9a031e", bgA: "#f8ad9d", bgA_border: "#eb8d7d", bgB: "#f9dcc4", bgB_border: "#f3c4a4" }, // 公牛
+            "ESFJ": { main: "#b08968", bgA: "#f6e8ea", bgA_border: "#edc4b3", bgB: "#eaddcf", bgB_border: "#d9c3b5" }, // 貴賓犬
+            "ISTP": { main: "#e9c46a", bgA: "#ffeedb", bgA_border: "#f4d35e", bgB: "#ffe6a7", bgB_border: "#eec170" }, // 獵豹
+            "ISFP": { main: "#8d99ae", bgA: "#edf2f4", bgA_border: "#adb5bd", bgB: "#e5e5e5", bgB_border: "#778da9" }, // 藝術貓
+            "ESTP": { main: "#b56576", bgA: "#ffddd2", bgA_border: "#edafb8", bgB: "#f5cac3", bgB_border: "#e3a8a0" }, // 鱷魚
+            "ESFP": { main: "#ff006e", bgA: "#fcd5ce", bgA_border: "#f5b8ae", bgB: "#ffafcc", bgB_border: "#f08db1" }  // 鸚鵡
+        };
+
+
+
+    </script>
+
+
+
+
+</body>
+
+</html>
