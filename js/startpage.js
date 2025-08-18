@@ -19,14 +19,14 @@ let quizcontainer = document.getElementById("quizcontainer")
             const audioIcon = document.getElementById("audioIcon");
 
             bgm.muted = true;
-            audioIcon.src = "./mute.png";
+            audioIcon.src = "./使用素材/mute.png";
             let isMuted = true;
             console.log("初始音效狀態：", isMuted ? "已靜音" : "有聲音");
             audioBox.addEventListener("click", () => {
                 if (bgm.paused) bgm.play();
                 isMuted = !isMuted;
                 bgm.muted = isMuted;
-                audioIcon.src = isMuted ? "./mute.png" : "./volume.png";
+                audioIcon.src = isMuted ? "./使用素材/mute.png" : "./使用素材/volume.png";
                 console.log("切換靜音狀態：", isMuted ? "已靜音" : "目前為開啟音效");
             });
 
