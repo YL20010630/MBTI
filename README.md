@@ -20,19 +20,21 @@
 
 ## 目錄結構簡述
 MBTI/
-│── MBTI.html # 主程式入口
-│── css/
-│ ├── startpage.css
-│ ├── quizpage.css
-│ └── resultpage.css
-│── js/
-│ ├── questions.js # 題目 & 演算法
-│ ├── app.js # 主邏輯
-│ └── result.js # 結果渲染
-│── assets/
-│ ├── images/ # 靈獸圖片
-│ ├── audio/ # 音效、背景音樂
-│ └── video/ # 背景影片
+│── Annotation.html         # 註解版
+│── MBTI.html               # 主程式入口
+│
+├── css/                    # 樣式檔
+│   ├── startpage.css
+│   ├── quizpage.css
+│   └── resultpage.css
+│
+├── js/                     # 程式邏輯
+│   ├── startpage.js
+│   ├── quizpage.js
+│   ├── resultpage.js
+│   └── data.js             # 題庫、資料
+└── assets/                 # 遊戲素材：圖片、音效、影片
+
 
 ---
 
