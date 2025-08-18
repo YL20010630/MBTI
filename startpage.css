@@ -1,0 +1,153 @@
+#audioBox {
+            width: 60px;
+            height: 60px;
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 1000;
+            cursor: pointer;
+            border-radius: 100%;
+            background-color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+        }
+
+        #audioIcon {
+            width: 50px;
+            height: 50px;
+            /* margin: auto; */
+        }
+
+#startpage {
+            position: relative;
+            display: flex;
+            flex-flow: column;
+            justify-content: center;
+            /* align-items: center; */
+            width: 100vw;
+            height: 100vh;
+            overflow: visible;
+            z-index: 10;
+
+        }
+
+        #startpage h1 {
+            font-family: 'Noto Serif TC', serif;
+            display: flex;
+            color: white;
+            padding-top: 100px;
+            padding-left: 100px;
+            opacity: 0;
+            animation: fadeIn 2s ease forwards;
+            z-index: 10;
+            font-size: 100px;
+            font-weight: bold;
+            animation-delay: 0.5s;
+        }
+
+
+        #startpage p {
+            font-family: 'Noto Serif TC', serif;
+            display: flex;
+            color: white;
+            padding: 100px;
+            opacity: 0;
+            animation: fadeIn 4s ease forwards;
+            animation-delay: 1.5s;
+            z-index: 10;
+            font-size: 30px;
+            line-height: 60px;
+            font-weight: bold;
+
+        }
+
+        #startBtn {
+            /* padding: 20px; */
+            margin-left: 1200px;
+
+            width: 400px;
+            height: 100px;
+            display: block;
+            border-radius: 10px;
+            background-color: transparent;
+            backdrop-filter: blur(5px);
+            /* border-color: transparent; */
+            color: white;
+            font-weight: bold;
+            font-size: 40px;
+            border: 2px solid white;
+            opacity: 0;
+            animation: fadeInUp 2s ease forwards;
+            /* 淡入要花2秒 */
+            animation-delay: 3s;
+            /* 先延遲3秒才淡入 */
+            transition: all 2s ease;
+            /* hover改變完成要花2秒 */
+
+
+
+        }
+
+        #startBtn:hover {
+            background-color: white;
+            color: #264d3c;
+
+        }
+
+
+        /* @media screen and (max-width: 600px) { */
+        #covervideo {
+            /* width: 100%; */
+            /* height: auto; */
+            /* max-width: 100%; */
+            /* margin: 0 auto;
+
+
+            width: 500px;
+            height: 300px;
+            object-fit: cover; */
+
+
+
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            /* 記住製作全螢幕用這四個 */
+            object-fit: cover;
+            z-index: -1;
+            /* 當底用這個， z-index堆疊效果 */
+        }
+
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+
+
+        /* 可設計按下開始，全底白慢慢淡入，底圖改照片，再慢慢淡出，保留偏小白底慢慢變成透明，題目淡出 */

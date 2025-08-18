@@ -1,0 +1,291 @@
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #quizpage {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1;
+            position: relative;
+            align-items: center;
+            margin-top: 0px;
+            
+
+            margin: 70px;
+            /* 加了margin旁邊會有scroll，不加quizcontainer會貼著最上面 */
+
+
+        }
+
+        #forestImg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            /* 記住製作全螢幕用這四個 */
+            object-fit: cover;
+            z-index: -1;
+            /* 當底用這個， z-index堆疊效果 */
+        }
+
+        #quizcontainer {
+            width: 80%;
+            height: 80%;
+            max-width: 1000px;
+            margin: auto;
+
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 50px;
+            display: flex;
+            flex-flow: column;
+
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            animation: fadeIn 2s ease-out forwards;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+            padding: 25px;
+            position: relative;
+        }
+
+        #quiztop {
+            display: flex;
+            flex-flow: row;
+        }
+
+        #progress-container {
+            width: 90%;
+            height: 10px;
+            background-color: white;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            /* 隱藏超出的部分 */
+            /* padding: 2px; */
+            /* top: 20px; */
+            position: relative;
+
+        }
+
+        #progress-bar {
+            /* margin: auto 0; */
+            width: 0%;
+            height: 100%;
+            /* border-color: black; */
+            background-color: #62b6cb;
+            border-radius: 5px;
+            transition: width 1s ease-in-out;
+            /* 用ease-in-out比ease自然，呈現流動狀 */
+
+        }
+
+
+        #quizbottom {
+            display: flex;
+            flex-flow: row;
+        }
+
+
+        #quizleft {
+            display: flex;
+            flex: 1;
+            max-width: 50%;
+            flex-flow: column;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+            /* border: 1px solid black; */
+
+        }
+
+        #quizright {
+            display: flex;
+            flex: 1;
+            max-width: 50%;
+            flex-flow: column;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            padding: 40px;
+            /* border: 1px solid black; */
+
+        }
+
+        #title {
+            font-family: 'Cinzel', serif;
+            font-size: 32px;
+            font-weight: bold;
+            color: #264d3c;
+            margin-bottom: 20px;
+            height: 60px;
+            position: relative;
+            top: 0;
+
+        }
+
+        #description {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+            height: 100px;
+            font-family: cursive;
+        }
+
+        #pictureBox {
+            width: 400px;
+            height: 400px;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        #picture img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        #options {
+            display: flex;
+            flex-flow: column;
+            gap: 20px;
+            width: 100%;
+        }
+
+        .option-btn {
+            background-color: #264d3c;
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            opacity: 0;
+            transform: translateY(10px);
+            /* 初始位移，動畫過渡才明顯 */
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        .option-btn:hover {
+            background-color: #3d6f57;
+            transform: scale(1.02);
+        }
+
+
+
+
+        #timer {
+            font-size: 80px;
+            position: relative;
+            z-index: 100000;
+            /* 高於 overlay */
+
+            /* border: 5px solid black; */
+            /* border-radius: 50px; */
+            display: block;
+            font-family:fantasy
+        }
+
+
+        #timeout-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* timeout message */
+        #timeout-message {
+            background: white;
+            padding: 3rem 4rem;
+            border-radius: 20px;
+            font-size: 2rem;
+            text-align: center;
+            animation: fadeIn 0.8s ease-out forwards;
+            max-width: 80vw;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+
+
+        }
+
+
+        #loading {
+            position: fixed;
+            width: 100vw;
+            height: 100vh;
+            top: 0;
+            left: 0;
+            background-image: url(./森林.jpg);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            /* isolation: isolate; */
+            /* 讓內部 ::before 不影響外部 */
+            /* 讓元素變成一個「新的圖層上下文」，這會讓 #loading 和它的子元素（像是 ::before）在圖層排序上互不干擾。 */
+            z-index: 100;
+            /* 遮罩畫面，蓋在所有東西之上，必須在position為 relative、absolute、fixed或sticky下才會生效*/
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(4px);
+            flex-flow: column;
+        }
+
+        #loading::before {
+            content: "";
+            /* ::before 和 ::after必須要有這個content才能套上 position、background 等樣式 */
+            position: absolute;
+            inset: 0;
+            /* 把元素撐滿整個父層，等於上下左右: 0; */
+            background-color: rgba(0, 0, 0, 0.6);
+            /* 黑色透明遮罩 */
+            backdrop-filter: blur(4px);
+            /* 模糊效果 */
+            z-index: -1;
+            /* 放在 loading 背後  */
+        }
+
+
+
+        #loading-message {
+            text-align: center;
+            font-size: 30px;
+            color: white;
+            animation: fadeIn 0.6s ease-out forwards;
+            /* forwards */
+        }
+
+
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
